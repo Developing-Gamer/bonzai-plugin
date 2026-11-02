@@ -1,0 +1,11 @@
+{
+  "name": "bonzai-sd",
+  "owner": { "name": "Bonzai" },
+  "plugins": [
+    {
+      "name": "bonzai",
+      "source": "./plugins/bonzai",
+      "description": "Bonzai SD finds what's broken in your product and proposes fixes, from your agent."
+    }
+  ]
+}

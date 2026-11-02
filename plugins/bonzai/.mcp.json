@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "bonzai": { "type": "http", "url": "https://mcp.hibonzai.com/mcp" }
+  }
+}
