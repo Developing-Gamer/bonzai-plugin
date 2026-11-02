@@ -1,5 +1,5 @@
 ---
-description: See what Bonzai SD found and why
+description: See what Bonzai found and why
 ---
 
 Call get_status, then get_problem for what needs attention. Say what's wrong, why, and how sure
