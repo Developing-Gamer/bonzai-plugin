@@ -11,9 +11,11 @@ OAuth. No package holds a key.
 .agents/plugins/marketplace.json   ChatGPT and Codex marketplace
 .cursor-plugin/marketplace.json    Cursor marketplace
 claude-code/                       Claude Code plugin
+claude-directory/                  claude-code/ for Anthropic's directory (built, no hook)
 codex/                             ChatGPT and Codex plugin (Agent Plugins 1.0)
 cursor/                            Cursor plugin
 scripts/package-codex.sh           ZIP for OpenAI's plugin directory
+scripts/build-claude-directory.sh  builds claude-directory/ from claude-code/
 ```
 
 ## What each plugin adds
@@ -36,7 +38,10 @@ copies differ only in their Check-ins section.
 **The check-in hook** is the one `set_up_check_in` hands out: on each message it reads `~/.bonzai-check-in-key` and asks `api.hibonzai.com/self-driving/check-in`
 whether a fix is newly waiting. Without a key it stays quiet. The skill has the agent call
 `set_up_check_in` with `plugin: true`, which returns only the key, since the plugin already runs
-the hook. Cursor has no check-in: its `beforeSubmitPrompt` hook can only allow or block a prompt,
+the hook. The copy in Anthropic's directory (`claude-directory/`) has no hook, since the
+directory takes command hooks only from verified organizations: its skill calls
+`set_up_check_in` the usual way, which adds the hook to the project's `.claude/settings.local.json`.
+Cursor has no check-in: its `beforeSubmitPrompt` hook can only allow or block a prompt,
 and `sessionStart` adds context only when a chat begins, where get_status already runs. OpenAI's
 directory refuses packages with hooks, so `scripts/package-codex.sh` leaves `hooks/` out of the
 ZIP; a Codex install from the marketplace keeps it.

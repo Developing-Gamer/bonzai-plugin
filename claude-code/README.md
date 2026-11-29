@@ -13,6 +13,8 @@ It adds:
 
 - `/bonzai:setup` to set Bonzai up for a project, and `/bonzai:triage` to see what it found and why.
 - The `bonzai` skill, which tells Claude when to call which Bonzai tool.
+<!-- hook -->
 - Bonzai's check-in hook: each message you send asks Bonzai, with a key in `~/.bonzai-check-in-key`, whether a fix is newly waiting for you. It says one line at most every 3 hours and sends nothing from the chat.
+<!-- /hook -->
 
 If you added Bonzai before with `claude mcp add`, remove that entry (`claude mcp remove bonzai`) so its tools aren't listed twice.

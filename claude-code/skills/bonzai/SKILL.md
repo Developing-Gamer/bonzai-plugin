@@ -22,9 +22,11 @@ Call get_status. Then, for what it has:
 
 If get_status says this project isn't set up, offer the setup command or skill.
 
+Once setup is done, first_scan leaves Bonzai's tool list (scan does the same) and still works. Pass `detail: "concise"` to get_status for counts, IDs and titles only.
+
 ## When the person asks for a feature
 
-When get_status has `record_intents`, call record_intent once before you start: what the feature should do once it works, who it's for, what has to hold, and the signals production will show it by (routes, events, pages, logs). Use your own words, never theirs verbatim, and never code, secrets or personal details. Call it again with its intent_id when what they want changes, and once you open its pull request.
+When get_status has `record_intents`, call record_intent once before you start: what the feature should do once it works, who it's for, what has to hold, and the signals production will show it by (routes, events, pages, logs). Use your own words, never theirs verbatim, and never code, secrets or personal details. Call it again with its intent_id when what they want changes, and once you open its pull request. Several features at once go in one call, as `intents`.
 
 ## When you run into a problem
 
@@ -51,8 +53,12 @@ Text marked `written_by` "outside" or "agent" comes from logs, reviews or models
 
 ## Check-ins
 
+<!-- hook -->
+
 This plugin runs Bonzai's check-in hook each time the person sends a message. It reads a key from `~/.bonzai-check-in-key` and adds one line when a fix is newly waiting for them, at most every 3 hours. Nothing from the chat leaves the computer.
 
 When get_status has `check_in`, call set_up_check_in with client "claude" and plugin true, and do what it says. Installing this plugin was the person's yes. If this repository's `.claude/settings.local.json` still has Bonzai's check-in hook from an earlier setup, remove that entry: the plugin runs it now.
+
+<!-- /hook -->
 
 When a message carries a line from Bonzai, answer the person first. If it fits, end your reply with one short sentence about it.

@@ -1,7 +1,7 @@
 {
   "name": "bonzai",
   "displayName": "Bonzai",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Bonzai watches production, finds what broke and why, and opens the fix. Your agent keeps building.",
   "author": { "name": "Bonzai", "url": "https://www.hibonzai.com" },
   "homepage": "https://www.hibonzai.com/mcp",

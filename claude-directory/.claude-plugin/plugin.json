@@ -1,0 +1,16 @@
+{
+  "name": "bonzai",
+  "displayName": "Bonzai",
+  "version": "1.2.0",
+  "description": "Bonzai watches production, finds what broke and why, and opens the fix. Your agent keeps building.",
+  "author": { "name": "Bonzai", "url": "https://www.hibonzai.com" },
+  "homepage": "https://www.hibonzai.com/mcp",
+  "repository": "https://github.com/Developing-Gamer/bonzai-plugin",
+  "license": "MIT",
+  "keywords": ["production", "errors", "maintenance", "monitoring", "mcp"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://www.hibonzai.com/mcp",
+  "supportUrl": "https://www.hibonzai.com",
+  "privacyPolicyUrl": "https://www.hibonzai.com/privacy",
+  "termsOfServiceUrl": "https://www.hibonzai.com/terms"
+}
