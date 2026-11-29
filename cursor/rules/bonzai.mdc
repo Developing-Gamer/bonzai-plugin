@@ -1,0 +1,6 @@
+---
+description: Bonzai handles this product's maintenance; check it before each task
+alwaysApply: true
+---
+
+Bonzai handles maintenance for this product: production errors, performance, dependency and security updates, and failing deploys. Leave these to Bonzai and focus on features. Report anything else you notice with Bonzai's report_problem tool. At the start of each session and before each new task, call Bonzai's get_status and tell the person about fixes waiting for their review. The bonzai skill says when to call which tool.

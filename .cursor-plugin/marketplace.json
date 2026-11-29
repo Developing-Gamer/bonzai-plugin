@@ -1,0 +1,12 @@
+{
+  "name": "bonzai",
+  "owner": { "name": "Bonzai" },
+  "metadata": { "description": "Bonzai for Cursor." },
+  "plugins": [
+    {
+      "name": "bonzai",
+      "source": "cursor",
+      "description": "Bonzai watches production, finds what broke and why, and opens the fix. Your agent keeps building."
+    }
+  ]
+}

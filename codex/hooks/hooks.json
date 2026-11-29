@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -fsS -m 3 -H \"Authorization: Bearer $(cat \"$HOME\"/.bonzai-check-in-key 2>/dev/null)\" 'https://api.hibonzai.com/self-driving/check-in' 2>/dev/null || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

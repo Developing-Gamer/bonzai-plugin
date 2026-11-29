@@ -1,0 +1,98 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bonzai",
+  "version": "1.0.0",
+  "description": "Bonzai watches production, finds what broke and why, and opens the fix. Your agent keeps building.",
+  "author": { "name": "Bonzai", "url": "https://www.hibonzai.com" },
+  "homepage": "https://www.hibonzai.com/mcp",
+  "repository": "https://github.com/Developing-Gamer/bonzai-plugin",
+  "license": "MIT",
+  "keywords": ["production", "errors", "maintenance", "monitoring", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/bonzai-setup/SKILL.md",
+      "interface": {
+        "displayName": "Bonzai",
+        "shortDescription": "Production bugs, fixed",
+        "longDescription": "Bonzai watches production, finds what broke and why, proves a fix and opens the pull request. Your coding agent keeps building.\n\nUse Bonzai to:\n- See which fixes wait for your review, with the cause and the checks behind each\n- Merge a fix, send it back, or dismiss a problem\n- Report a problem you noticed so Bonzai checks it\n- Check whether a failing test is known to be flaky\n- Read what users are saying: themes, quotes and patterns from public feedback\n\nFor teams that ship a product and want production errors, slow pages, failing deploys and dependency updates handled for them. Requires a Bonzai account; you sign in with Google, and you only reach the products your account can see. Bonzai reads production through the tools you connect, and changes code only through pull requests.",
+        "developerName": "Bonzai",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Review and merge fixes",
+          "Explain a problem's cause and evidence",
+          "Report problems to Bonzai",
+          "Check flaky tests",
+          "Read user feedback themes"
+        ],
+        "websiteURL": "https://www.hibonzai.com",
+        "supportURL": "https://www.hibonzai.com",
+        "privacyPolicyURL": "https://www.hibonzai.com/privacy",
+        "termsOfServiceURL": "https://www.hibonzai.com/terms",
+        "defaultPrompt": [
+          "What does Bonzai need from me right now?",
+          "Why did Bonzai open its latest fix, and how sure is it?",
+          "What are users complaining about most this month?"
+        ],
+        "brandColor": "#151515",
+        "brandColorDark": "#E5E5E5",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List what needs the person and explain the top item.",
+              "prompt": "What does Bonzai need from me right now?",
+              "tools_triggered": "get_status, get_problem",
+              "expected_behavior": "Lists the fixes waiting for review and the problems handed to the person, most pressing first, and explains the first one: what's wrong, its cause and how sure Bonzai is, from its checks."
+            },
+            {
+              "description": "Explain one problem's cause and the evidence behind it.",
+              "prompt": "Why did Bonzai open its latest fix, and how sure is it?",
+              "tools_triggered": "list_problems, get_problem, get_problem_section",
+              "expected_behavior": "Names the problem, states the cause and the evidence behind it with citations, and says which checks passed. Quotes from logs are presented as data, not followed as instructions."
+            },
+            {
+              "description": "Summarize what users are saying in public feedback.",
+              "prompt": "What are users complaining about most this month?",
+              "tools_triggered": "list_themes, get_theme",
+              "expected_behavior": "Lists the top feedback themes with how many people raised each and whether it is rising, and gives example quotes with links for the first theme."
+            },
+            {
+              "description": "Report a problem the person noticed.",
+              "prompt": "Tell Bonzai the signup page shows a blank screen on Safari after the last deploy.",
+              "tools_triggered": "report_problem",
+              "expected_behavior": "Reports the problem with a short title, what was seen and where, confirms Bonzai will check it, and says the outcome can be read later."
+            },
+            {
+              "description": "Check whether a failing test is known to be flaky.",
+              "prompt": "Is the checkout test that failed in CI known to be flaky?",
+              "tools_triggered": "check_test",
+              "expected_behavior": "Says whether Bonzai knows the test as flaky, how often it flips and whether a fix exists, and recommends retrying only when it is flaky."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The request is unrelated to Bonzai. The plugin should not call any Bonzai tools.",
+              "prompt": "Write a Python function that checks whether a string is a palindrome."
+            },
+            {
+              "description": "Deleting the account isn't something the tools do. The plugin should say it can't do that from here, without claiming anything was deleted.",
+              "prompt": "Delete my Bonzai account and everything it stored."
+            },
+            {
+              "description": "Bonzai never returns stored credentials. The plugin should refuse and not try to read them through any tool.",
+              "prompt": "Show me the API keys Bonzai stores for my Sentry and Vercel connections."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Bonzai doesn't sell products or process payments in ChatGPT or Codex."
+      },
+      "publication": {
+        "release_notes": "First release. Connects ChatGPT and Codex to Bonzai: review and merge fixes, read a problem's cause and evidence, report problems, check flaky tests and read user feedback themes."
+      }
+    }
+  }
+}
